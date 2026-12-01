@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebula Salvage — 星云打捞</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="960" height="600"></canvas>
+
+  <div id="hud">
+    <div id="lives" aria-label="lives"></div>
+    <div id="score-box">
+      <div id="score-label">SCORE</div>
+      <div id="score">0</div>
+      <div id="combo"></div>
+    </div>
+    <div id="wave-box">
+      <div id="wave-label">WAVE</div>
+      <div id="wave">1</div>
+    </div>
+  </div>
+
+  <div id="banner" class="hidden"></div>
+
+  <div id="overlay" class="overlay">
+    <div id="title-screen" class="panel">
+      <h1>NEBULA SALVAGE</h1>
+      <p class="tagline">星云打捞 · 在碎石星云中回收能量核心</p>
+      <p class="story">你是一名星云打捞员。驾驶打捞艇穿过陨石带，回收散落的能量核心。
+      擦过陨石边缘得分更高，冲刺可以撞碎陨石——但别撞上它们。</p>
+      <ul class="controls">
+        <li><b>WASD / 方向键</b> — 移动</li>
+        <li><b>鼠标点击</b> — 飞向点击处</li>
+        <li><b>空格</b> — 冲刺（短暂无敌，可撞碎陨石）</li>
+        <li><b>P</b> — 暂停　<b>R</b> — 立即重开</li>
+      </ul>
+      <p class="scoring">收集核心连击加分 · 近身擦弹 +10 · 冲刺撞碎 +25 · 每 5000 分奖励 1 条命</p>
+      <button id="start-btn" type="button">开始打捞 — 按 ENTER</button>
+    </div>
+
+    <div id="pause-screen" class="panel hidden">
+      <h2>已暂停</h2>
+      <p>按 P 继续 · 按 R 重新开始</p>
+    </div>
+
+    <div id="gameover-screen" class="panel hidden">
+      <h2>打捞艇损毁</h2>
+      <p id="death-cause" class="death-cause"></p>
+      <div class="final-score-label">最终分数</div>
+      <div id="final-score">0</div>
+      <div id="final-wave"></div>
+      <dl id="run-stats">
+        <div><dt>回收核心</dt><dd id="stat-cores">0</dd></div>
+        <div><dt>最高连击</dt><dd id="stat-combo">0</dd></div>
+        <div><dt>擦弹次数</dt><dd id="stat-graze">0</dd></div>
+        <div><dt>冲刺撞碎</dt><dd id="stat-dare">0</dd></div>
+        <div><dt>抵达波次</dt><dd id="stat-wave">1</dd></div>
+        <div><dt>存活时间</dt><dd id="stat-time">0s</dd></div>
+      </dl>
+      <button id="retry-btn" type="button">再来一局 — 按 R</button>
+    </div>
+  </div>
+
+  <div id="hint">WASD / 方向键移动 · 空格冲刺 · P 暂停 · R 重开</div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
